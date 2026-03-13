@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Система массового оповещения — прототип</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="grid"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">Σ</span>
+        <div>
+          <div class="brand-title">MassAlert Control</div>
+          <div class="brand-sub">Десктопный прототип интерфейса</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="role">Роль: <strong>Админ</strong></div>
+        <button class="btn ghost">Сменить роль</button>
+        <button class="btn">Подключиться</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="nav">
+        <div class="nav-section">
+          <div class="nav-title">Навигация</div>
+          <button class="tab-btn active" data-tab="overview">Общий вид</button>
+          <button class="tab-btn" data-tab="system">Настройки системы</button>
+          <button class="tab-btn" data-tab="block">Настройки блока</button>
+          <button class="tab-btn" data-tab="group">Редактор групп</button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-title">Быстрые статусы</div>
+          <div class="chip ok">Связь: OK</div>
+          <div class="chip warn">RS485: 1 ошибка</div>
+          <div class="chip err">Аварии: 2</div>
+        </div>
+        <div class="nav-section">
+          <div class="nav-title">Сеанс</div>
+          <div class="session">
+            <div>Устройство: MA-CTRL-01</div>
+            <div>Адрес: 192.168.10.58:12001</div>
+            <div>Протокол: TCP / MsgPack</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="tab active" id="tab-overview">
+          <div class="page-header">
+            <h1>Общий вид системы</h1>
+            <div class="header-actions">
+              <button class="btn ghost">Обновить</button>
+              <button class="btn">Тест оповещения</button>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="card tree">
+              <div class="card-title">Иерархия</div>
+              <div class="tree-root">Система «Город‑Центр»</div>
+              <ul class="tree-list">
+                <li>
+                  Блок A (Главный)
+                  <ul>
+                    <li>Консоль Микрофон‑1</li>
+                    <li>Консоль Аварийная‑1</li>
+                    <li>Входы: Line‑1, Line‑2, SIP</li>
+                  </ul>
+                </li>
+                <li>
+                  Блок B (Резерв)
+                  <ul>
+                    <li>Консоль Микрофон‑2</li>
+                    <li>Входы: Line‑1, Line‑2</li>
+                  </ul>
+                </li>
+              </ul>
+              <div class="tree-root">Группы оповещения</div>
+              <ul class="tree-list">
+                <li>
+                  Группа «Север»
+                  <ul>
+                    <li>Зона 1 — Периметр</li>
+                    <li>Зона 2 — Станция</li>
+                  </ul>
+                </li>
+                <li>
+                  Группа «Юг»
+                  <ul>
+                    <li>Зона 3 — Склад</li>
+                    <li>Зона 4 — Адм. корпус</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card status">
+              <div class="card-title">Состояния</div>
+              <div class="status-list">
+                <div class="status-item">
+                  <div class="status-label">Блок A</div>
+                  <div class="pill ok">Норма</div>
+                </div>
+                <div class="status-item">
+                  <div class="status-label">Блок B</div>
+                  <div class="pill warn">Слабый канал RS485</div>
+                </div>
+                <div class="status-item">
+                  <div class="status-label">Аварийные консоли</div>
+                  <div class="pill err">2 активные</div>
+                </div>
+                <div class="status-item">
+                  <div class="status-label">Зоны</div>
+                  <div class="pill ok">4 / 4 доступны</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="alarm">
+                <div class="alarm-title">Последние события</div>
+                <ul>
+                  <li>12:01 — Авария, Консоль‑1 (Блок A)</li>
+                  <li>11:58 — Потеря связи RS485 сегмент B</li>
+                  <li>11:50 — Тест оповещения: Группа «Север»</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card zones">
+              <div class="card-title">Зоны и активность</div>
+              <div class="zones-grid">
+                <div class="zone active">
+                  <div class="zone-title">Зона 1</div>
+                  <div class="zone-sub">Периметр</div>
+                  <div class="zone-meta">Источник: Микрофон‑1</div>
+                </div>
+                <div class="zone idle">
+                  <div class="zone-title">Зона 2</div>
+                  <div class="zone-sub">Станция</div>
+                  <div class="zone-meta">Ожидание</div>
+                </div>
+                <div class="zone idle">
+                  <div class="zone-title">Зона 3</div>
+                  <div class="zone-sub">Склад</div>
+                  <div class="zone-meta">Ожидание</div>
+                </div>
+                <div class="zone warn">
+                  <div class="zone-title">Зона 4</div>
+                  <div class="zone-sub">Адм. корпус</div>
+                  <div class="zone-meta">Резерв</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab" id="tab-system">
+          <div class="page-header">
+            <h1>Настройки системы</h1>
+            <div class="header-actions">
+              <button class="btn ghost">Экспорт конфигурации</button>
+              <button class="btn">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="card">
+              <div class="card-title">Параметры системы</div>
+              <div class="form">
+                <label>
+                  Имя системы
+                  <input type="text" value="Город‑Центр" />
+                </label>
+                <label>
+                  Режим аварийного оповещения
+                  <select>
+                    <option>Авто по событию</option>
+                    <option>Только вручную</option>
+                  </select>
+                </label>
+                <label>
+                  Тайм‑аут связи (мс)
+                  <input type="number" value="2500" />
+                </label>
+                <label>
+                  Протокол сообщений
+                  <select>
+                    <option>MsgPack v1</option>
+                    <option>MsgPack v2</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Сеть и безопасность</div>
+              <div class="form">
+                <label>
+                  IP‑адрес контроллера
+                  <input type="text" value="192.168.10.58" />
+                </label>
+                <label>
+                  Порт TCP
+                  <input type="number" value="12001" />
+                </label>
+                <label>
+                  Пароль администратора
+                  <input type="password" value="********" />
+                </label>
+                <label>
+                  Логи
+                  <select>
+                    <option>Критические + Системные</option>
+                    <option>Только критические</option>
+                    <option>Полный журнал</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Состав системы</div>
+              <div class="list">
+                <div class="list-row">
+                  <span>Блок A — Главный</span>
+                  <button class="btn ghost small">Настроить</button>
+                </div>
+                <div class="list-row">
+                  <span>Блок B — Резерв</span>
+                  <button class="btn ghost small">Настроить</button>
+                </div>
+                <div class="list-row">
+                  <span>Группы: Север, Юг</span>
+                  <button class="btn ghost small">Редактировать</button>
+                </div>
+                <button class="btn dashed">Добавить блок</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab" id="tab-block">
+          <div class="page-header">
+            <h1>Настройки блока</h1>
+            <div class="header-actions">
+              <button class="btn ghost">Диагностика</button>
+              <button class="btn">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="block-grid">
+            <div class="card">
+              <div class="card-title">Профиль блока A</div>
+              <div class="form">
+                <label>
+                  Название блока
+                  <input type="text" value="Блок A — Главный" />
+                </label>
+                <label>
+                  Адрес RS485
+                  <input type="number" value="1" />
+                </label>
+                <label>
+                  Версия прошивки
+                  <input type="text" value="2.6.1" />
+                </label>
+                <label>
+                  Усилитель
+                  <select>
+                    <option>100 Вт</option>
+                    <option>200 Вт</option>
+                    <option>400 Вт</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Входы и источники</div>
+              <div class="list">
+                <div class="list-row">
+                  <span>Line‑1</span>
+                  <span class="pill ok">Активен</span>
+                </div>
+                <div class="list-row">
+                  <span>Line‑2</span>
+                  <span class="pill warn">Резерв</span>
+                </div>
+                <div class="list-row">
+                  <span>Микрофон‑1</span>
+                  <span class="pill err">Порог шума</span>
+                </div>
+                <button class="btn dashed">Добавить вход</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Консоли и устройства</div>
+              <div class="list">
+                <div class="list-row">
+                  <span>Консоль Микрофон‑1</span>
+                  <button class="btn ghost small">Параметры</button>
+                </div>
+                <div class="list-row">
+                  <span>Консоль Аварийная‑1</span>
+                  <button class="btn ghost small">Параметры</button>
+                </div>
+                <button class="btn dashed">Добавить консоль</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Зоны блока</div>
+              <div class="zones-grid compact">
+                <div class="zone active">
+                  <div class="zone-title">Зона 1</div>
+                  <div class="zone-sub">Периметр</div>
+                </div>
+                <div class="zone idle">
+                  <div class="zone-title">Зона 2</div>
+                  <div class="zone-sub">Станция</div>
+                </div>
+                <div class="zone idle">
+                  <div class="zone-title">Зона 3</div>
+                  <div class="zone-sub">Склад</div>
+                </div>
+                <div class="zone warn">
+                  <div class="zone-title">Зона 4</div>
+                  <div class="zone-sub">Адм. корпус</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab" id="tab-group">
+          <div class="page-header">
+            <h1>Редактор групп</h1>
+            <div class="header-actions">
+              <button class="btn ghost">Импорт</button>
+              <button class="btn">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="group-grid">
+            <div class="card">
+              <div class="card-title">Группы</div>
+              <div class="list">
+                <div class="list-row active">
+                  <span>Север</span>
+                  <span class="pill ok">2 зоны</span>
+                </div>
+                <div class="list-row">
+                  <span>Юг</span>
+                  <span class="pill warn">2 зоны</span>
+                </div>
+                <button class="btn dashed">Добавить группу</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Состав группы «Север»</div>
+              <div class="transfer">
+                <div class="transfer-col">
+                  <div class="transfer-title">Доступные зоны</div>
+                  <div class="transfer-list">
+                    <div class="transfer-item">Зона 3 — Склад</div>
+                    <div class="transfer-item">Зона 4 — Адм. корпус</div>
+                  </div>
+                </div>
+                <div class="transfer-actions">
+                  <button class="btn small">Добавить →</button>
+                  <button class="btn ghost small">← Убрать</button>
+                </div>
+                <div class="transfer-col">
+                  <div class="transfer-title">Зоны в группе</div>
+                  <div class="transfer-list">
+                    <div class="transfer-item active">Зона 1 — Периметр</div>
+                    <div class="transfer-item active">Зона 2 — Станция</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Правила оповещения</div>
+              <div class="form">
+                <label>
+                  Приоритет
+                  <select>
+                    <option>Высокий</option>
+                    <option>Средний</option>
+                    <option>Низкий</option>
+                  </select>
+                </label>
+                <label>
+                  Источник по умолчанию
+                  <select>
+                    <option>Микрофон‑1</option>
+                    <option>Line‑1</option>
+                  </select>
+                </label>
+                <label>
+                  Время оповещения (с)
+                  <input type="number" value="45" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
